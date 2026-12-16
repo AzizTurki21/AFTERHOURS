@@ -136,15 +136,19 @@ function addCollider(x,z,hx,hz,tag='prop'){state.collisions.push({x,z,hx,hz,tag}
 function addFloorAndWallInstances(){
  const subdivisions=4,sub=TILE/subdivisions,floorCount=state.walkable.length*subdivisions*subdivisions;
  const floorGeo=new THREE.BoxGeometry(sub,.12,sub),wallGeo=new THREE.BoxGeometry(TILE,WALL_H,.18),trimGeo=new THREE.BoxGeometry(TILE,.17,.22),ceilGeo=new THREE.BoxGeometry(TILE,.14,TILE);
- let wallCount=0;for(let z=0;z<MAP_H;z++)for(let x=0;x<MAP_W;x++)if(state.map[z][x]==='.')for(const [dx,dz] of [[0,-1],[0,1],[-1,0],[1,0]])if(state.map[z+dz]?.[x+dx]!=='.')wallCount++;
+ // The grid remains the collision/blockout map; render only thin wall runs along blocked cells instead of giant solid grid cubes.
+ let wallCount=0;for(let z=0;z<MAP_H;z++)for(let x=0;x<MAP_W;x++)if(state.map[z][x]==='#'){const horizontal=state.map[z]?.[x-1]==='.'||state.map[z]?.[x+1]==='.',vertical=state.map[z-1]?.[x]==='.'||state.map[z+1]?.[x]==='.';wallCount+=(horizontal?1:0)+(vertical?1:0);}
  const floor=new THREE.InstancedMesh(floorGeo,state.materials.floor,floorCount),wall=new THREE.InstancedMesh(wallGeo,state.materials.tile,wallCount),trim=new THREE.InstancedMesh(trimGeo,state.materials.dark,wallCount),ceiling=new THREE.InstancedMesh(ceilGeo,state.materials.ceiling,state.walkable.length);
  let fi=0,wi=0,ci=0;const m=new THREE.Matrix4(),o=new THREE.Object3D(),lightTile=new THREE.Color(0xe5dfcf),darkTile=new THREE.Color(0x303431);
- for(let z=0;z<MAP_H;z++)for(let x=0;x<MAP_W;x++)if(state.map[z][x]==='.'){
-  const p=world(x,z);
-  for(let tz=0;tz<subdivisions;tz++)for(let tx=0;tx<subdivisions;tx++){const px=p.x-TILE/2+sub/2+tx*sub,pz=p.z-TILE/2+sub/2+tz*sub;m.makeTranslation(px,-.06,pz);floor.setMatrixAt(fi,m);floor.setColorAt(fi,((x*subdivisions+tx+z*subdivisions+tz)&1)?darkTile:lightTile);fi++;}
-  m.makeTranslation(p.x,WALL_H+.08,p.z);ceiling.setMatrixAt(ci++,m);
-  const edges=[[0,-1,p.x,p.z-TILE/2,0],[0,1,p.x,p.z+TILE/2,0],[-1,0,p.x-TILE/2,p.z,Math.PI/2],[1,0,p.x+TILE/2,p.z,Math.PI/2]];
-  for(const [dx,dz,wx,wz,ry] of edges){if(state.map[z+dz]?.[x+dx]==='.')continue;o.position.set(wx,WALL_H/2,wz);o.rotation.set(0,ry,0);o.updateMatrix();wall.setMatrixAt(wi,o.matrix);o.position.y=.17;o.updateMatrix();trim.setMatrixAt(wi,o.matrix);wi++;}
+ for(let z=0;z<MAP_H;z++)for(let x=0;x<MAP_W;x++){
+  const p=world(x,z);if(state.map[z][x]==='#'){
+   const horizontal=state.map[z]?.[x-1]==='.'||state.map[z]?.[x+1]==='.',vertical=state.map[z-1]?.[x]==='.'||state.map[z+1]?.[x]==='.';
+   const addWall=(rotation)=>{o.position.set(p.x,WALL_H/2,p.z);o.rotation.set(0,rotation,0);o.updateMatrix();wall.setMatrixAt(wi,o.matrix);o.position.y=.17;o.updateMatrix();trim.setMatrixAt(wi,o.matrix);wi++;};
+   if(horizontal)addWall(Math.PI/2);if(vertical)addWall(0);
+  }else{
+   for(let tz=0;tz<subdivisions;tz++)for(let tx=0;tx<subdivisions;tx++){const px=p.x-TILE/2+sub/2+tx*sub,pz=p.z-TILE/2+sub/2+tz*sub;m.makeTranslation(px,-.06,pz);floor.setMatrixAt(fi,m);floor.setColorAt(fi,((x*subdivisions+tx+z*subdivisions+tz)&1)?darkTile:lightTile);fi++;}
+   m.makeTranslation(p.x,WALL_H+.08,p.z);ceiling.setMatrixAt(ci++,m);
+  }
  }
  for(const mesh of [floor,wall,trim,ceiling]){mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=mesh!==floor&&mesh!==ceiling;mesh.receiveShadow=true;mesh.frustumCulled=false;state.worldGroup.add(mesh);}if(floor.instanceColor)floor.instanceColor.needsUpdate=true;state.wallInstances=wall;state.floorInstances=floor;state.baseboardInstances=trim;
 }
