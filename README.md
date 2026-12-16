@@ -1,26 +1,33 @@
-# AFTERHOURS
+# AFTERHOURS — St. Agnes
 
-A first-person 3D horror hide-and-seek prototype set in St. Agnes Hospital.
+A first-person horror hide-and-seek prototype inspired by the uploaded Counter-Strike hospital hide-and-seek reference.
 
-## Current prototype
+## Current build
 
-- Custom WebGL 3D renderer with perspective first-person camera.
-- Hospital layout inspired by classic Counter-Strike custom horror hide-and-seek maps: checkered floors, ward rooms, reception, corridors, lockers and beds.
-- WASD movement, mouse look, sprint, crouch, jump and flashlight.
-- Customizable key bindings, mouse sensitivity and volume.
-- Interactable hiding spots (lockers and under beds) and a concealed secret passage.
-- Local solo test mode with a simple pursuing entity when testing as a Hider.
+- First-person WebGL renderer with procedural checkerboard floor, worn hospital wall tiles, plaster, metal, fabric, wood and ceiling/light textures.
+- Hospital corridors, reception, patient wards, beds, lockers, treatment furniture, service passage and EXIT area.
+- Mouse-look (normal X-axis direction), pointer lock, WASD movement, sprint, crouch and jump.
+- Interactable hiding spots under beds and inside lockers; press E again to leave.
+- A concealed bookshelf passage that can be opened.
+- Flashlight, battery, dark fog, flickering lights, footsteps, a low ambient drone and proximity heartbeat.
+- Settings for rebindable keys, mouse sensitivity, invert X/Y, master volume and graphics resolution quality.
+- Local solo test with a simple pursuing AI. Online multiplayer is not connected yet.
 
 ## Controls
 
-Default: WASD move, mouse look, Shift sprint, Ctrl crouch, Space jump, E interact/hide, F flashlight, Esc settings/pause.
+| Action | Default |
+| --- | --- |
+| Move | W A S D |
+| Look | Mouse |
+| Sprint | Left Shift |
+| Crouch | Left Ctrl |
+| Jump | Space |
+| Hide / interact / leave hiding spot | E |
+| Flashlight | F |
+| Pause / settings | Escape |
 
-## Important status
+All keyboard bindings can be changed in Settings.
 
-This is an early single-player 3D gameplay prototype, not the finished multiplayer game. Online matchmaking, real player-hosted rounds, random Seeker assignment, seeker weapon, hider flash/smoke equipment, advanced secret interactions, production-grade character models, detailed textures, spatial audio and full map polish are not implemented yet.
+## Run
 
-No evidence collection, fuse objectives or platform gameplay are part of the intended game.
-
-## Deploy
-
-Static Vercel app. No external JavaScript library is required for the 3D renderer.
+Serve the repository root as static files. No build step or external JavaScript library is required for the FPS renderer.
