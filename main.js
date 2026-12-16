@@ -8,7 +8,21 @@ const configReady = fetch('/api/config').then(r => r.ok ? r.json() : {}).then(cf
   if (status) status.innerHTML = `<i class="tiny-dot"></i> ${supabase ? 'REALTIME NETWORK CONNECTED' : 'LOCAL MODE AVAILABLE'}`;
 });
 
-let ambientContext = null;\nlet ambientNodes = [];\nfunction syncAmbient() {\n  const AudioCtx = window.AudioContext || window.webkitAudioContext;\n  if (!AudioCtx) return;\n  if (state.screen !== 'game' || !state.sound) { if (ambientContext?.state === 'running') ambientContext.suspend(); return; }\n  if (!ambientContext) {\n    ambientContext = new AudioCtx();\n    const master = ambientContext.createGain(); master.gain.value = 0.018; master.connect(ambientContext.destination);\n    [48, 51.4, 73].forEach((hz, i) => { const osc = ambientContext.createOscillator(); const gain = ambientContext.createGain(); osc.type = i === 2 ? 'triangle' : 'sine'; osc.frequency.value = hz; gain.gain.value = i === 2 ? 0.12 : 0.22; osc.connect(gain); gain.connect(master); osc.start(); ambientNodes.push(osc, gain); });\n  }\n  if (ambientContext.state !== 'running') ambientContext.resume();\n}\n\nconst state = {
+let ambientContext = null;
+let ambientNodes = [];
+function syncAmbient() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (state.screen !== 'game' || !state.sound) { if (ambientContext?.state === 'running') ambientContext.suspend(); return; }
+  if (!ambientContext) {
+    ambientContext = new AudioCtx();
+    const master = ambientContext.createGain(); master.gain.value = 0.018; master.connect(ambientContext.destination);
+    [48, 51.4, 73].forEach((hz, i) => { const osc = ambientContext.createOscillator(); const gain = ambientContext.createGain(); osc.type = i === 2 ? 'triangle' : 'sine'; osc.frequency.value = hz; gain.gain.value = i === 2 ? 0.12 : 0.22; osc.connect(gain); gain.connect(master); osc.start(); ambientNodes.push(osc, gain); });
+  }
+  if (ambientContext.state !== 'running') ambientContext.resume();
+}
+
+const state = {
   screen: 'title', name: localStorage.getItem('ah_name') || 'YOU', room: null,
   isHost: false, channel: null, peers: new Map(), player: null,
   sound: localStorage.getItem('ah_sound') !== 'off', difficulty: 'normal',
