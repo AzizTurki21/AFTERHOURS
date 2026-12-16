@@ -9,9 +9,9 @@ A browser-based, first-person 3D horror hide-and-seek prototype inspired by clas
 - Procedural PBR-style surfaces: checkerboard floor tiles, ceramic wall tiles, worn plaster, metal, fabric, wood and ceiling panels; normal maps are generated from the surface textures.
 - Static directional shadows plus a moving flashlight that casts refreshed shadows, flickering lights, fog, dust and cinematic tone mapping.
 - Procedurally modelled beds, lockers, supply cabinets, curtains, desks, IV poles, monitors, wheelchairs, carts and a first-person knife/hand viewmodel.
-- Hiding under beds, inside lockers and cabinets, behind privacy curtains, beneath desks and inside vents; doors animate when entering/exiting.
+- Hiding under beds, inside lockers and cabinets, behind privacy curtains, beneath desks and inside low service vents; doors animate when entering/exiting. The Seeker can inspect a specific hiding place and expose a player inside it.
 - Four concealed bookcase passages leading to hidden treatment chambers.
-- Solo training with an AI Seeker that follows footsteps/noise and searches the last heard location.
+- Solo training with an AI Seeker that follows footsteps/noise, pathfinds through the hospital and pauses to search the last heard hiding area.
 - Online room codes using Supabase Realtime Broadcast and Presence (2–8 player room target); host selects a random Seeker, 30-second hiding phase, 6-minute hunt, player-state sync and catch/round events.
 - Rebindable controls, mouse sensitivity and inversion, volume and graphics presets.
 - Procedural WebAudio ambience, footsteps, heartbeat, door/locker creaks and sting cues. No remote audio files are required.
@@ -27,7 +27,7 @@ Vercel environment variables (already configured on the connected project):
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY` (public publishable key)
 
-Room communication currently uses Supabase Realtime public channels with Presence and Broadcast. The current prototype synchronizes clients directly; it is not yet a server-authoritative competitive game and should not be treated as cheat-proof.
+Room communication uses Supabase Realtime public channels with Presence and Broadcast. Hiding state, room membership, player movement, footstep cues, catch events and round results are synchronized directly between clients. This is a playable network prototype, not yet a server-authoritative competitive game; it should not be treated as cheat-proof.
 
 ## Run locally
 
