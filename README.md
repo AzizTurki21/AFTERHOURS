@@ -1,33 +1,38 @@
-# AFTERHOURS — St. Agnes
+# AFTERHOURS — St. Agnes Hospital
 
-A first-person horror hide-and-seek prototype inspired by the uploaded Counter-Strike hospital hide-and-seek reference.
+A browser-based, first-person 3D horror hide-and-seek prototype inspired by classic custom Counter-Strike hospital maps. This is an original map and implementation, not a copy of the reference map.
 
 ## Current build
 
-- First-person WebGL renderer with procedural checkerboard floor, worn hospital wall tiles, plaster, metal, fabric, wood and ceiling/light textures.
-- Hospital corridors, reception, patient wards, beds, lockers, treatment furniture, service passage and EXIT area.
-- Mouse-look (normal X-axis direction), pointer lock, WASD movement, sprint, crouch and jump.
-- Interactable hiding spots under beds and inside lockers; press E again to leave.
-- A concealed bookshelf passage that can be opened.
-- Flashlight, battery, dark fog, flickering lights, footsteps, a low ambient drone and proximity heartbeat.
-- Settings for rebindable keys, mouse sensitivity, invert X/Y, master volume and graphics resolution quality.
-- Local solo test with a simple pursuing AI. Online multiplayer is not connected yet.
+- Four-wing hospital layout with 16 ward/service rooms, long connecting corridors, reception and emergency exit.
+- First-person mouse-look with pointer lock, keyboard movement, sprint, crouch, jump and stamina.
+- Procedural PBR-style surfaces: checkerboard floor tiles, ceramic wall tiles, worn plaster, metal, fabric, wood and ceiling panels; normal maps are generated from the surface textures.
+- Static directional shadows plus a moving flashlight that casts refreshed shadows, flickering lights, fog, dust and cinematic tone mapping.
+- Procedurally modelled beds, lockers, supply cabinets, curtains, desks, IV poles, monitors, wheelchairs, carts and a first-person knife/hand viewmodel.
+- Hiding under beds, inside lockers and cabinets, behind privacy curtains, beneath desks and inside vents; doors animate when entering/exiting.
+- Four concealed bookcase passages leading to hidden treatment chambers.
+- Solo training with an AI Seeker that follows footsteps/noise and searches the last heard location.
+- Online room codes using Supabase Realtime Broadcast and Presence (2–8 player room target); host selects a random Seeker, 30-second hiding phase, 6-minute hunt, player-state sync and catch/round events.
+- Rebindable controls, mouse sensitivity and inversion, volume and graphics presets.
+- Procedural WebAudio ambience, footsteps, heartbeat, door/locker creaks and sting cues. No remote audio files are required.
 
 ## Controls
 
-| Action | Default |
-| --- | --- |
-| Move | W A S D |
-| Look | Mouse |
-| Sprint | Left Shift |
-| Crouch | Left Ctrl |
-| Jump | Space |
-| Hide / interact / leave hiding spot | E |
-| Flashlight | F |
-| Pause / settings | Escape |
+Default controls: WASD move, mouse look, Shift sprint, Left Ctrl crouch, Space jump, E hide/interact, F flashlight, Esc settings. The Seeker can tag with left mouse by default; rebind this in Settings.
 
-All keyboard bindings can be changed in Settings.
+## Multiplayer configuration
 
-## Run
+Vercel environment variables (already configured on the connected project):
 
-Serve the repository root as static files. No build step or external JavaScript library is required for the FPS renderer.
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (public publishable key)
+
+Room communication currently uses Supabase Realtime public channels with Presence and Broadcast. The current prototype synchronizes clients directly; it is not yet a server-authoritative competitive game and should not be treated as cheat-proof.
+
+## Run locally
+
+Serve the repository root with any static HTTP server. The Three.js module is loaded from a public CDN at runtime; Supabase's browser client is imported only when a player creates or joins a room.
+
+## Known limitations
+
+This is a procedural 3D prototype, not a finished AAA/photogrammetry game. Character and environment models are assembled from custom geometry and generated materials. Full mocap animation, authored GLB asset packs, advanced volumetric lighting, server-authoritative anti-cheat, dedicated matchmaking and two-client production soak testing remain future production work.
