@@ -92,7 +92,7 @@ function buildWorld(){vertexData=[];colliders=[];objects=[];hideSpots=[];lights=
  // corridor services and hospital room trim
  for(let gz=1;gz<20;gz+=2){const [x,z]=world(12,gz);if(MAP[gz][12]!== '#')addBox(x,.12,z,1.8,.12,.08,3,false);}
  // Reception and nurses' station
- let [x,z]=world(3,8);addBox(x,.72,z,4.1,1.35,1.15,5,true,'desk');addBox(x,1.42,z,4.18,.12,1.22,5,false);addBox(x,1.65,z-.48,.55,.42,.12,3,false);addBox(x,1.6,z+.38,.25,.35,.08,3,false);
+ let [x,z]=world(6,8);addBox(x,.72,z,4.1,1.35,1.15,5,true,'desk');addBox(x,1.42,z,4.18,.12,1.22,5,false);addBox(x,1.65,z-.48,.55,.42,.12,3,false);addBox(x,1.6,z+.38,.25,.35,.08,3,false);
  // Hospital beds with frames, mattresses, pillows and wheels; tag base for hide interaction
  const bedCells=[[3,2],[4,2],[3,3],[15,9],[17,9],[15,10]];
  bedCells.forEach(([gx,gz],i)=>{const [bx,bz]=world(gx,gz);addBox(bx,.11,bz,1.38,.18,2.15,3,true,'bed-frame');addBox(bx,.49,bz,1.28,.22,2.02,4,false,'bed');addBox(bx,.63,bz-.72,.88,.12,.48,4,false);addBox(bx,.76,bz-1.08,1.36,.1,.08,3,false);addBox(bx-.78,.4,bz-.9,.08,.72,.08,3,false);addBox(bx+.78,.4,bz-.9,.08,.72,.08,3,false);addBox(bx-.78,.4,bz+.9,.08,.72,.08,3,false);addBox(bx+.78,.4,bz+.9,.08,.72,.08,3,false);for(const dx of [-.56,.56])for(const dz of [-.82,.82])addBox(bx+dx,.1,bz+dz,.12,.18,.12,3,false);hideSpots.push({x:bx,z:bz,kind:'bed',label:'UNDER THE BED',approach:2.05});});
@@ -100,7 +100,7 @@ function buildWorld(){vertexData=[];colliders=[];objects=[];hideSpots=[];lights=
  const lockCells=[[20,3],[21,3],[20,4],[2,16],[3,16]];
  lockCells.forEach(([gx,gz])=>{const [lx,lz]=world(gx,gz);addBox(lx,1.25,lz,.92,2.5,1.0,3,true,'locker-body');addBox(lx,1.27,lz-.515,.83,2.36,.055,3,false,'locker');addBox(lx+.28,1.28,lz-.56,.035,.16,.045,5,false);addBox(lx,2.15,lz-.57,.2,.04,.05,5,false);hideSpots.push({x:lx,z:lz,kind:'locker',label:'INSIDE THE LOCKER',approach:1.55});});
  // Treatment-room desks, exam bench, chairs and curtain rails
- for(const [gx,gz] of [[18,16],[20,16]]){const [a,b]=world(gx,gz);addBox(a,.95,b,2.2,.12,1.2,5,true,'desk');addBox(a-.9,.48,b,.1,.95,1.0,3,true);addBox(a+.9,.48,b,.1,.95,1.0,3,true);addBox(a,.42,b+1.15,.62,.85,.62,3,true,'chair');}
+ for(const [gx,gz] of [[14,17],[17,17]]){const [a,b]=world(gx,gz);addBox(a,.95,b,2.2,.12,1.2,5,true,'desk');addBox(a-.9,.48,b,.1,.95,1.0,3,true);addBox(a+.9,.48,b,.1,.95,1.0,3,true);addBox(a,.42,b+1.15,.62,.85,.62,3,true,'chair');}
  const [tx,tz]=world(7,6);addBox(tx,.72,tz,2.1,1.15,.9,3,true,'cabinet');addBox(tx,.72,tz-.48,1.85,1.02,.04,3,false);
  // A deep hidden service route behind the movable-looking bookshelf
  const [sx,sz]=world(10,6);if(!secretOpen){addBox(sx,1.85,sz,1.8,3.7,.16,2,true,'secret-door');addBox(sx,1.5,sz-.24,1.55,2.65,.08,5,false,'bookshelf');}else{addBox(sx+1.35,1.5,sz-.24,1.55,2.65,.08,5,false,'bookshelf');}
